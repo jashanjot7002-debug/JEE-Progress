@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEE Command Centre – April 2027</title>
+<style>
+:root{--bg:#0d1024;--card:#ffffff0b;--line:#ffffff18;--tx:#eef0ff;--mu:#9aa0c3;--ac:#8b7bff;--P:#4cc9f0;--C:#5ee6a8;--M:#ffb454}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 85% -5%,#3b2a8a66,transparent),radial-gradient(700px 500px at 0 100%,#0b5a7a44,transparent),var(--bg);background-attachment:fixed;min-height:100vh}
+nav{position:fixed;inset:0 auto 0 0;width:210px;padding:22px 12px;border-right:1px solid var(--line);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:4px}
+nav b{font-size:18px;margin:0 10px 18px}
+nav button{text-align:left;border:0;background:none;color:var(--mu)}
+nav button.on{background:#8b7bff30;color:#fff}
+main{margin-left:210px;padding:28px;max-width:1150px;animation:in .25s}
+@keyframes in{from{opacity:.3}}
+h1{margin:0 0 16px;font-size:28px;letter-spacing:-.5px}h2{font-size:17px;margin:0 0 10px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(14px);margin-bottom:14px}.g .c{margin:0}
+.n{font-size:34px;font-weight:700;line-height:1.15}.mu{color:var(--mu);font-size:13px}
+.bar{height:8px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:100%;background:var(--k,var(--ac));transition:width .5s}
+button,input,select,textarea{font:inherit;color:var(--tx);background:#1b1f3d;border:1px solid var(--line);border-radius:10px;padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+textarea{width:100%;min-height:60px}input[type=checkbox]{accent-color:var(--ac);width:17px;height:17px;vertical-align:-3px}
+form,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}label.f{display:flex;flex-direction:column;font-size:12px;color:var(--mu)}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.done{text-decoration:line-through;color:var(--mu)}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer}details label{margin-right:14px;white-space:nowrap;display:inline-block}
+.run{display:flex;gap:4px;margin-top:12px}.run i{flex:1;height:26px;border-radius:5px;background:#ffffff12}.run i.p{background:#8b7bff55}.run i.now{background:var(--ac);box-shadow:0 0 16px var(--ac)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+svg{width:100%;height:auto;fill:var(--tx);font-size:11px}
+@media(max-width:760px){nav{inset:auto 0 0 0;width:auto;flex-direction:row;overflow-x:auto;padding:8px;background:#0d1024ee;border-top:1px solid var(--line);z-index:5}nav b{display:none}nav button{white-space:nowrap}main{margin:0;padding:16px 14px 90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav></nav><main></main>
+<script>
+"use strict";
+// Each chapter: name|priority(3 = high)|study hours|topics. Listed in recommended study order.
+const RAW={
+P:`Units and Measurements|2|4|SI units, errors, significant figures, dimensional analysis
+Kinematics|2|8|Motion in a straight line, graphs, vectors, relative velocity, projectile and circular motion
+Laws of Motion|3|9|Newton's laws, momentum, impulse, equilibrium, friction, circular dynamics
+Work, Energy and Power|3|7|Work-energy theorem, potential and spring energy, conservation, vertical circle, collisions
+Current Electricity|3|9|Ohm's law, drift, resistivity, cells, Kirchhoff's laws, Wheatstone and metre bridge
+Electrostatics|3|12|Coulomb's law, field, flux, Gauss's law, potential, dipole, conductors, capacitors
+Dual Nature of Matter and Radiation|3|4|Photoelectric effect, Einstein's equation, de Broglie waves
+Atoms and Nuclei|3|5|Rutherford and Bohr models, hydrogen spectrum, nuclear size, mass defect, binding energy, fission, fusion
+Electronic Devices|3|5|Semiconductors, diode, rectifier, LED, photodiode, solar cell, Zener, logic gates
+Magnetic Effects of Current and Magnetism|3|11|Biot–Savart and Ampere laws, Lorentz force, cyclotron motion, torque on loop, galvanometer, magnetic materials
+Electromagnetic Induction and AC|3|9|Faraday and Lenz laws, inductance, eddy currents, AC, LCR resonance, power factor, transformer
+Optics|3|13|Mirrors, refraction, total internal reflection, lenses, prism, instruments, wavefronts, interference, diffraction, polarisation
+Electromagnetic Waves|2|2|Displacement current, wave properties, spectrum and uses
+Thermodynamics|2|6|Zeroth, first and second laws, isothermal and adiabatic processes
+Kinetic Theory of Gases|2|4|Gas equation, rms speed, degrees of freedom, equipartition, mean free path
+Rotational Motion|3|12|Centre of mass, torque, angular momentum, moment of inertia, rigid body rotation
+Gravitation|2|6|Universal law, g variation, potential energy, Kepler's laws, escape velocity, satellites
+Properties of Solids and Liquids|2|9|Elasticity, pressure, viscosity, Bernoulli, surface tension, thermal expansion, calorimetry, heat transfer
+Oscillations and Waves|2|9|SHM, spring and pendulum, wave motion, superposition, standing waves, beats
+Experimental Skills|2|5|Vernier, screw gauge, pendulum, metre bridge, optics and other listed experiments`,
+C:`Some Basic Concepts in Chemistry|2|6|Atomic theory, mole concept, formulae, stoichiometry
+Atomic Structure|3|7|Bohr model, quantum numbers, orbitals, electronic configuration
+Classification of Elements and Periodicity|3|4|Periodic law, trends in radius, ionisation enthalpy, electron gain, valency
+Chemical Bonding and Molecular Structure|3|9|Ionic and covalent bonds, VSEPR, hybridisation, MO theory, hydrogen bonding
+Coordination Compounds|3|7|Werner theory, ligands, nomenclature, isomerism, VBT, CFT
+Some Basic Principles of Organic Chemistry|3|10|Nomenclature, isomerism, electronic effects, intermediates, reaction types
+Hydrocarbons|3|9|Alkanes, alkenes, alkynes, aromatic compounds, mechanisms
+Organic Compounds Containing Oxygen|3|11|Alcohols, phenols, ethers, aldehydes, ketones, carboxylic acids
+Organic Compounds Containing Nitrogen|3|5|Amines and diazonium salts
+Solutions|3|6|Concentration terms, Raoult's law, colligative properties, van 't Hoff factor
+Redox Reactions and Electrochemistry|3|7|Oxidation number, balancing, conductance, cells, Nernst equation, batteries
+Chemical Kinetics|3|5|Rate law, order, molecularity, zero and first order, Arrhenius, collision theory
+Equilibrium|3|9|Physical and chemical equilibrium, Kp and Kc, Le Chatelier, pH, buffers, solubility product
+d- and f-Block Elements|3|6|Transition metal trends, K2Cr2O7, KMnO4, lanthanoids, actinoids
+Biomolecules|3|4|Carbohydrates, proteins, vitamins, nucleic acids
+Organic Compounds Containing Halogens|2|5|C–X bond, substitution mechanisms, haloarenes, uses and effects
+Chemical Thermodynamics|2|8|Systems, first law, enthalpy, Hess law, entropy, Gibbs energy
+p-Block Elements (Groups 13–18)|2|7|Configuration, group trends, unique behaviour of first element
+Purification and Characterisation of Organic Compounds|1|4|Crystallisation, distillation, chromatography, qualitative and quantitative analysis
+Principles Related to Practical Chemistry|1|4|Functional group tests, salt analysis, titrations, preparations`,
+M:`Sets, Relations and Functions|2|7|Set operations, relations, equivalence, types of functions, composition
+Complex Numbers and Quadratic Equations|3|9|Argand plane, modulus, argument, roots, coefficients, nature of roots
+Trigonometry|2|9|Identities, trigonometric functions, inverse trigonometric functions
+Sequences and Series|3|6|AP, GP, means, relation between AM and GM
+Coordinate Geometry|3|18|Straight lines, circles, parabola, ellipse, hyperbola
+Limits, Continuity and Differentiability|3|12|Functions, limits, continuity, derivatives, rate of change, monotonicity, maxima and minima
+Integral Calculus|3|14|Indefinite and definite integrals, substitution, parts, partial fractions, areas
+Matrices and Determinants|3|7|Algebra of matrices, determinants, adjoint, inverse, linear equations
+Vector Algebra|3|5|Addition, components, dot and cross products
+Three-dimensional Geometry|3|7|Distance, section formula, direction ratios, lines, skew lines
+Statistics and Probability|3|7|Mean, median, mode, variance, probability, Bayes theorem, distributions
+Permutations and Combinations|2|6|Counting principle, permutations, combinations, applications
+Binomial Theorem|2|4|Expansion, general and middle terms, applications
+Differential Equations|2|5|Order, degree, separable, homogeneous, linear equations`};
+const SUB={P:'Physics',C:'Chemistry',M:'Mathematics'},ST=['Lecture','Notes & formulas','Practice','PYQs'];
+const CH=[];for(const s in RAW)RAW[s].split('\n').forEach((l,i)=>{const[n,w,h,t]=l.split('|');CH.push({id:s+i,s,n,w:+w,h:+h,t})});
+const BY=Object.fromEntries(CH.map(c=>[c.id,c]));
+const EXAM=new Date('2027-04-02T09:00:00+05:30'),START='2026-12-26',KEY='jee2027';
+const MODES={holiday:[['8:00–9:30 AM','P',1.5],['10:00–11:30 AM','C',1.5],['2:00–3:30 PM','M',1.5],['6:00–8:00 PM','Gym',0],['9:00–9:30 PM','Revision',.5]],
+college:[['6:00–8:00 AM','P',2],['9:00 AM–4:00 PM','College',0],['4:30–5:30 PM','C',1],['6:00–8:00 PM','Gym',0],['8:45–10:45 PM','M',2]]};
+const iso=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const wk=d=>Math.floor(diff(START,d)/7);
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Math.random().toString(36).slice(2,9);
+function fresh(){const up=[{id:uid(),date:'2026-12-27',name:'Diagnostic paper (just to get a baseline)'}];
+['01-10','01-31','02-14','02-21','02-28','03-07','03-14','03-18','03-21','03-25','03-28'].forEach((d,i)=>up.push({id:uid(),date:'2027-'+d,name:i<2?'Part-syllabus test':'Full mock (3 hours)'}));
+return{mode:'holiday',ch:{},tasks:[],logs:[],mocks:[],up,notes:'',plan:null}}
+let S=fresh(),view='Dashboard',open=new Set(),saveOK=true;
+try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){saveOK=false}
+function save(){if(!saveOK)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Could not save. Export a backup now.')}}
+const ch=id=>S.ch[id]||(S.ch[id]={st:[0,0,0,0],q:0,note:'',date:'',goal:'',doneAt:'',rev:0});
+const frac=c=>(S.ch[c.id]?.st.filter(Boolean).length||0)/4;
+const full=c=>frac(c)===1;
+const list=s=>CH.filter(c=>!s||c.s===s);
+const pct=s=>Math.round(list(s).filter(full).length/list(s).length*100);
+const stagePct=s=>Math.round(list(s).reduce((a,c)=>a+frac(c),0)/list(s).length*100);
+const hours=f=>+S.logs.filter(f||(()=>1)).reduce((a,l)=>a+l.h,0).toFixed(1);
+function streaks(){const days=new Set(S.logs.map(l=>l.d));let d=iso(),n=0;if(!days.has(d))d=add(d,-1);while(days.has(d)){n++;d=add(d,-1)}
+const good=w=>[...days].filter(x=>wk(x)===w).length>=5;let w=wk(iso()),m=0;if(!good(w))w--;while(w>=0&&good(w)){m++;w--}return[n,m]}
+// Weekly plan: fills each week up to 6 study days of timetable hours; finishes new chapters by 14 March.
+function makePlan(){const now=iso(),first=Math.max(0,wk(now)),last=Math.max(first,wk('2027-03-14')),weeks=[],over=[];
+for(let w=first;w<=last;w++)weeks.push({w,items:[]});
+for(const s in SUB){const cap=MODES[S.mode].find(x=>x[1]===s)[2]*6;let i=0,room=cap;
+ for(const c of list(s)){let left=c.h*(1-frac(c));while(left>.05&&i<weeks.length){const h=Math.min(left,room);weeks[i].items.push({id:c.id,h:+h.toFixed(1)});left-=h;room-=h;if(room<.05){i++;room=cap}}
+  if(left>.05)over.push(c.id)}}
+return{week:first,mode:S.mode,weeks,over}}
+function plan(){if(!S.plan||S.plan.mode!==S.mode||S.plan.week!==Math.max(0,wk(iso()))){S.plan=makePlan();save()}return S.plan}
+const bar=(l,v,k)=>`<div class="row" style="justify-content:space-between"><span>${l}</span><b>${v}%</b></div><div class="bar" style="--k:var(--${k||'ac'})"><i style="width:${v}%"></i></div>`;
+const card=(t,b)=>`<section class="c"><h2>${t}</h2>${b}</section>`;
+const opts=a=>a.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+const stat=(n,l)=>`<div class="c"><div class="n">${n}</div><div class="mu">${l}</div></div>`;
+const revs=()=>CH.filter(c=>{const x=S.ch[c.id];return full(c)&&x.rev<3&&diff(x.doneAt,iso())>=[3,10,30][x.rev]});
+function taskRow(t){return`<div class="li"><label class="${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}> ${esc(t.text)} <span class="mu">${t.ch&&BY[t.ch]?esc(BY[t.ch].n)+', ':''}${fmt(t.d)}</span></label><span class="row">${t.done?'':`<button data-a="next" data-id="${t.id}">Move to next day</button>`}<button data-a="deltask" data-id="${t.id}" aria-label="Delete task">✕</button></span></div>`}
+const upcoming=n=>S.up.filter(u=>u.date>=iso()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,n).map(u=>`<div class="li"><span>${esc(u.name)}<br><span class="mu">${fmt(u.date)}, in ${diff(iso(),u.date)} days</span></span><button data-a="delup" data-id="${u.id}" aria-label="Remove">✕</button></div>`).join('')||'<p class="mu">No tests scheduled. Add one in Mock tests.</p>';
+function weekChart(){const now=Math.max(0,wk(iso())),a=Math.max(0,now-7),v=Array.from({length:8},(_,i)=>hours(l=>wk(l.d)===a+i)),m=Math.max(30,...v);
+return`<svg viewBox="0 0 480 170">${v.map((h,i)=>`<rect x="${i*60+12}" y="${140-h/m*120}" width="36" height="${h/m*120}" rx="6" fill="#8b7bff"><title>${h} h</title></rect><text x="${i*60+30}" y="${133-h/m*120}" text-anchor="middle">${h||''}</text><text x="${i*60+30}" y="160" text-anchor="middle">${fmt(add(START,(a+i)*7))}</text>`).join('')}</svg>`}
+function mockChart(){const m=[...S.mocks].sort((a,b)=>a.d.localeCompare(b.d));if(!m.length)return'<p class="mu">Add your first mock result to see your score trend.</p>';
+const x=i=>m.length>1?40+i*420/(m.length-1):250,y=v=>160-(v+75)/375*145,line=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${m.map((o,i)=>x(i)+','+y(o[k])).join(' ')}"/>`+m.map((o,i)=>`<circle cx="${x(i)}" cy="${y(o[k])}" r="4" fill="${c}"><title>${fmt(o.d)}: ${o[k]}</title></circle>`).join('');
+return`<svg viewBox="0 0 480 185">${[0,100,200,300].map(v=>`<line x1="35" x2="475" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff18"/><text x="4" y="${y(v)+4}">${v}</text>`).join('')}${line('total','#8b7bff')}${line('P','#4cc9f0')}${line('C','#5ee6a8')}${line('M','#ffb454')}</svg><p class="mu">Purple total, blue Physics, green Chemistry, orange Maths</p>`}
+const slots=()=>MODES[S.mode].map(([t,s,h])=>`<div class="li"><span><b style="color:var(--${s})">${SUB[s]||s}</b><br><span class="mu">${t}</span></span>${h?`<button data-a="log" data-s="${s}" data-h="${h}">Log ${h} h</button>`:''}</div>`).join('');
+const modeBtns=()=>`<div class="row">${['holiday','college'].map(m=>`<button data-a="mode" data-m="${m}" style="${S.mode===m?'background:#5b4bd1':''}">${m==='holiday'?'Holiday':'College'} mode</button>`).join('')}</div>`;
+const VIEWS={
+Dashboard(){const t=iso(),[d,w]=streaks(),left=Math.max(0,Math.ceil((EXAM-Date.now())/864e5)),now=wk(t),P=plan();
+return`<section class="c"><div class="n">${left} days to JEE Main</div><div class="mu">Session 2 starts 2 April 2027. Your shift and date come with the admit card.</div><div class="run" aria-label="Week ${now+1} of 14">${Array.from({length:14},(_,i)=>`<i class="${i<now?'p':i===now?'now':''}" title="Week of ${fmt(add(START,i*7))}"></i>`).join('')}</div></section>
+<div class="g">${stat(pct()+'%','Syllabus fully completed')}${stat(hours()+' h','Total study, '+hours(l=>l.d===t)+' h today')}${stat(d+' days','Daily streak')}${stat(w+' weeks','Weekly streak (5+ study days)')}${stat(CH.filter(c=>!full(c)).length,'Chapters pending')}</div>
+<div class="g">${card('Subjects',Object.keys(SUB).map(s=>bar(SUB[s],pct(s),s)).join(''))}${card('Today’s tasks',S.tasks.filter(x=>x.d<=t&&!x.done||x.d===t).map(taskRow).join('')||'<p class="mu">Nothing yet. Add tasks in Daily tasks.</p>')}${card('Upcoming mocks',upcoming(3))}</div>
+<div class="g">${card('This week’s targets',(P.weeks[0]?.items||[]).map(i=>`<div class="li"><span style="color:var(--${BY[i.id].s})">${BY[i.id].n}</span><span class="mu">${i.h} h</span></div>`).join(''))}${card('Revision due',revs().map(c=>`<div class="li">${c.n}<button data-a="rev" data-id="${c.id}">Mark revised</button></div>`).join('')||'<p class="mu">Completed chapters return here after 3, 10 and 30 days.</p>')}</div>`},
+Syllabus(){const s=S.tab||'M';return`<div class="row">${Object.keys(SUB).map(k=>`<button data-a="tab" data-s="${k}" style="${k===s?'border-color:var(--'+k+')':''}">${SUB[k]}</button>`).join('')}</div><p class="mu">Official JEE Main 2027 units (released 24 October 2026). Topic lines are short summaries, so check fine detail against the NTA bulletin. A chapter counts only when all four stages are ticked.</p>
+${card(SUB[s],bar('Fully completed',pct(s),s)+bar('Stage progress',stagePct(s),s)+list(s).map(c=>{const x=ch(c.id);return`<details data-d="${c.id}" ${open.has(c.id)?'open':''}><summary>${full(c)?'✅ ':''}${c.n} <span class="mu">${frac(c)*4}/4, ${c.w===3?'high':c.w===2?'medium':'lower'} priority, about ${c.h} h</span></summary><p class="mu">${c.t}</p><p>${ST.map((n,i)=>`<label><input type="checkbox" data-st="${c.id}" data-i="${i}" ${x.st[i]?'checked':''}> ${n}</label>`).join('')}</p><div class="row">${[['q','Questions solved','number'],['goal','Question target','number'],['date','Finish by','date']].map(([k,l,ty])=>`<label class="f">${l}<input type="${ty}" min="0" data-f="${k}" data-id="${c.id}" value="${esc(x[k])}"></label>`).join('')}</div><p><textarea data-f="note" data-id="${c.id}" placeholder="Notes and doubts">${esc(x.note)}</textarea></p></details>`}).join(''))}`},
+Timetable(){return modeBtns()+'<br>'+card('Today’s schedule',slots())+card('Log other study time',`<form data-form="log"><select name="s">${opts(Object.entries(SUB))}<option>Revision</option></select><input name="h" type="number" step="0.25" min="0.25" max="16" placeholder="Hours" required><input name="d" type="date" value="${iso()}" max="${iso()}" required><button>Log hours</button></form>`+S.logs.slice(-8).reverse().map(l=>`<div class="li"><span>${fmt(l.d)}: ${SUB[l.s]||l.s}, ${l.h} h</span><button data-a="dellog" data-id="${l.id}" aria-label="Delete entry">✕</button></div>`).join(''))},
+'Daily tasks'(){const a=[...S.tasks].sort((x,y)=>x.done-y.done||x.d.localeCompare(y.d));return card('Add a task or chapter target',`<form data-form="task"><input name="text" placeholder="e.g. 30 questions on quadratics" required><select name="ch"><option value="">No chapter</option>${opts(CH.map(c=>[c.id,SUB[c.s]+': '+c.n]))}</select><input name="d" type="date" value="${iso()}" required><button>Add task</button></form>`)+card('Tasks',`<button data-a="moveall">Move all overdue to tomorrow</button>`+a.map(taskRow).join(''))+card('General notes and doubts',`<textarea data-f="notes">${esc(S.notes)}</textarea>`)},
+'Weekly planner'(){const P=plan();return modeBtns()+`<p class="mu">Six study days a week, one left for tests and catch-up. New chapters end by 14 March, leaving the rest for revision and mocks. The plan holds for the week, then recalculates from your progress.</p><button data-a="replan">Recalculate now</button><br><br>`+(P.over.length?card('Does not fit yet',`<p class="mu">These are beyond your timetable hours in ${S.mode} mode. Take short notes and past questions only if time allows:</p>`+P.over.map(i=>BY[i].n).join(', ')):'')+P.weeks.map((w,i)=>card(`Week of ${fmt(add(START,w.w*7))}${i?'':' (current)'}`,w.items.map(x=>`<div class="li"><span style="color:var(--${BY[x.id].s})">${full(BY[x.id])?'✅ ':''}${BY[x.id].n}</span><span class="mu">${x.h} h</span></div>`).join(''))).join('')},
+'Mock tests'(){return card('Record a result',`<form data-form="mock"><label class="f">Date<input name="d" type="date" value="${iso()}" required></label>${[['P','Physics /100'],['C','Chemistry /100'],['M','Maths /100']].map(([n,l])=>`<label class="f">${l}<input name="${n}" type="number" min="-25" max="100" required></label>`).join('')}<label class="f">Correct<input name="r" type="number" min="0" max="75" required></label><label class="f">Incorrect<input name="x" type="number" min="0" max="75" required></label><button>Save result</button></form><p class="mu">Total, unattempted (out of 75) and accuracy are calculated for you.</p>`)+card('Score progression',mockChart())+card('History',`<div class="wrap"><table><tr><th>Date<th>Total<th>Phy<th>Chem<th>Math<th>Right<th>Wrong<th>Skipped<th>Accuracy<th></tr>${S.mocks.map(m=>`<tr><td>${fmt(m.d)}<td><b>${m.total}</b>/300<td>${m.P}<td>${m.C}<td>${m.M}<td>${m.r}<td>${m.x}<td>${75-m.r-m.x}<td>${m.r+m.x?Math.round(m.r/(m.r+m.x)*100):0}%<td><button data-a="delmock" data-id="${m.id}">✕</button>`).join('')}</table></div>`)+card('Scheduled tests',`<form data-form="up"><input name="name" placeholder="Test name" required><input name="date" type="date" required><button>Schedule test</button></form>`+upcoming(20))},
+Analytics(){return`<div class="g">${card('Stage progress by subject',Object.keys(SUB).map(s=>bar(SUB[s],stagePct(s),s)).join(''))}${card('Stages completed',ST.map((n,i)=>bar(n,Math.round(CH.filter(c=>S.ch[c.id]?.st[i]).length/CH.length*100))).join(''))}${card('Hours by subject',Object.keys(SUB).map(s=>`<div class="li">${SUB[s]}<b>${hours(l=>l.s===s)} h, ${list(s).reduce((a,c)=>a+(+S.ch[c.id]?.q||0),0)} questions</b></div>`).join(''))}</div>${card('Weekly study hours',weekChart())}${card('Mock test improvement',mockChart())}${card('Pending chapters',Object.keys(SUB).map(s=>`<details><summary>${SUB[s]}: ${list(s).filter(c=>!full(c)).length}</summary><p class="mu">${list(s).filter(c=>!full(c)).map(c=>c.n).join(', ')}</p></details>`).join(''))}`},
+Backup(){return card('Back up your progress',`<p>Export every Sunday and keep the file in Google Drive or OneDrive.</p><div class="row"><button data-a="export">Export backup</button><label>Import backup <input type="file" accept=".json" id="imp"></label><button data-a="reset">Reset everything</button></div>`)}};
+const $=s=>document.querySelector(s);
+function render(){$('nav').innerHTML='<b>JEE Command Centre</b>'+Object.keys(VIEWS).map(v=>`<button data-a="go" data-v="${v}" class="${v===view?'on':''}">${v}</button>`).join('');
+$('main').innerHTML=`<h1>${view}</h1>${saveOK?'':'<p class="c">Saved data could not be read, so changes are not being saved. Import a backup from the Backup page.</p>'}`+VIEWS[view]()}
+const drop=(k,id)=>S[k]=S[k].filter(x=>x.id!==id);
+const A={go:d=>{view=d.v;scrollTo(0,0)},tab:d=>S.tab=d.s,mode:d=>S.mode=d.m,replan:()=>S.plan=null,
+log:d=>S.logs.push({id:uid(),d:iso(),s:d.s,h:+d.h}),rev:d=>{const x=ch(d.id);x.rev++},
+next:d=>{const t=S.tasks.find(x=>x.id===d.id);t.d=add(t.d>iso()?t.d:iso(),1)},moveall:()=>S.tasks.forEach(t=>{if(!t.done&&t.d<iso())t.d=add(iso(),1)}),
+deltask:d=>drop('tasks',d.id),dellog:d=>drop('logs',d.id),delup:d=>drop('up',d.id),delmock:d=>{if(confirm('Delete this result?'))drop('mocks',d.id)},
+export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`jee-backup-${iso()}.json`;a.click()},
+reset:()=>{if(confirm('Erase all progress? Export a backup first.')){S=fresh();saveOK=true}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){A[b.dataset.a](b.dataset);save();render()}});
+document.addEventListener('toggle',e=>{const id=e.target.dataset?.d;if(id)e.target.open?open.add(id):open.delete(id)},true);
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+if(d.st){const x=ch(d.st);x.st[+d.i]=t.checked?1:0;if(x.st.every(Boolean))x.doneAt=iso();else{x.doneAt='';x.rev=0}save();render()}
+else if(d.task){S.tasks.find(x=>x.id===d.task).done=t.checked;save();render()}
+else if(d.f){if(d.f==='notes')S.notes=t.value;else ch(d.id)[d.f]=t.value;save()}
+else if(t.id==='imp'&&t.files[0])t.files[0].text().then(r=>{const o=JSON.parse(r);if(!o||!o.ch||!['tasks','logs','mocks','up'].every(k=>Array.isArray(o[k]))||!MODES[o.mode])throw 0;
+ if(confirm('Replace current progress with this backup?')){S={...fresh(),...o};saveOK=true;save();render()}}).catch(()=>alert('That is not a valid backup file.'))});
+document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.form,f=Object.fromEntries(new FormData(e.target));
+if(k==='task')S.tasks.push({id:uid(),...f,done:false});
+if(k==='log')S.logs.push({id:uid(),d:f.d,s:f.s,h:+f.h});
+if(k==='up')S.up.push({id:uid(),...f});
+if(k==='mock'){const m={id:uid(),d:f.d};for(const n of['P','C','M','r','x'])m[n]=+f[n];m.total=m.P+m.C+m.M;
+ if(m.r+m.x>75)return alert('Correct + incorrect cannot exceed 75.');
+ if(m.total!==4*m.r-m.x&&!confirm(`Marks total ${m.total}, but +4/−1 on your counts gives ${4*m.r-m.x}. Save anyway?`))return;S.mocks.push(m)}
+save();render()});
+render();
+</script></body></html>
